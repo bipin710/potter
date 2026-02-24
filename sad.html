@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Sad Lines</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-black text-white p-10">
+
+<div id="list" class="space-y-6"></div>
+<a href="index.html" class="text-3xl text-yellow-400 mb-6 block hover:text-yellow-300">
+Sadline
+</a>
+<script>
+let data = JSON.parse(localStorage.getItem("sad")) || [];
+let html="";
+data.forEach(item=>{
+html+=`
+<div class="bg-gray-800 p-6 rounded text-center">
+<p class="text-xl">${item.desc}</p>
+<button onclick="like(${item.id})" class="mt-2 text-red-500">❤️ 
+<span id="like${item.id}">${item.likes||0}</span></button>
+</div>`;
+});
+document.getElementById("list").innerHTML=html;
+
+function like(id){
+let data = JSON.parse(localStorage.getItem("sad"));
+let item = data.find(i=>i.id===id);
+item.likes = (item.likes||0)+1;
+localStorage.setItem("sad",JSON.stringify(data));
+location.reload();
+}
+</script>
+
+</body>
+</html>
